@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭМО — Тренажёр</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page">
+  <main class="trainer">
+    <aside class="trainer__nav"></aside>
+    
+    <div class="trainer__main">
+      <div class="question">
+        <img class="question__image" src="" alt="Картинка вопроса">
+        <p class="question__hint">
+          Напечатай: <span class="question__hint-text"></span>
+        </p>
+        <div class="question__input-group">
+          <input class="question__input" type="text" autocomplete="off" spellcheck="false">
+          <button class="question__check" type="button" aria-label="Проверить">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button class="trainer__close" type="button" aria-label="Сбросить">
+      <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </main>
+  <!-- <script type="module" src="js/trainer.js"></script> -->
+  <script defer src="js/trainer.js"></script>
+</body>
+</html>

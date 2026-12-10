@@ -1,0 +1,320 @@
+/* Стиль для 6-й кнопки "Итог" */
+/* --- Экран итогов --- */
+.answers {
+  flex-direction: column;
+  min-height: 500px;
+}
+
+.answers__header {
+  background: var(--bg-white);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 16px;
+  text-align: center;
+}
+
+.answers__title {
+  font-size: 24px;
+  text-transform: uppercase;
+  color: #333;
+  margin: 0;
+}
+
+.answers__table {
+  width: 100%;
+  background: var(--bg-white);
+  border-collapse: collapse;
+  margin-top: 2px;
+}
+
+.answers__cell {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.answers__img {
+  height: 40px;
+  object-fit: contain;
+}
+
+.answers__icon { font-size: 20px; font-weight: bold; }
+.answers__icon--correct { color: var(--color-correct); }
+.answers__icon--wrong { color: var(--color-wrong); }
+
+.answers__close {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--color-wrong);
+  cursor: pointer;
+}
+
+:root {
+  --bg-page: #2b2b2b;          /* Темный фон вокруг */
+  --bg-card: #6be2f5;          /* Ярко-голубой фон карточки */
+  --bg-white: #ffffff;
+  --color-primary: #b894f6;    /* Фиолетовый для навигации */
+  --color-primary-dark: #9a73e0;
+  --color-text: #333333;
+  --color-correct: #2ecc71;
+  --color-wrong: #e74c3c;
+  --font-main: 'Arial', sans-serif;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-page);
+  font-family: var(--font-main);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* --- Общие стили карточек --- */
+.trainer,
+.answers {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+}
+
+/* --- Экран вопросов (trainer) --- */
+.trainer {
+  min-height: 500px;
+  gap: 20px;
+}
+
+.trainer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 50px;
+}
+
+.nav__btn {
+  width: 100%;
+  height: 40px;
+  background: var(--bg-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav__btn--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.nav__btn--answered {
+  background: #d1c4e9; /* Светло-фиолетовый для отвеченных */
+}
+
+.trainer__main {
+  flex: 1;
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.question {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.question__image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border: 1px solid #ccc; /* Временная рамка, если нет картинок */
+  background: #f9f9f9;
+}
+
+.question__hint {
+  font-size: 16px;
+  align-self: flex-start;
+  color: #555;
+}
+
+.question__input-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.question__input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 20px;
+  border: 2px solid #ccc;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.question__input:focus {
+  border-color: var(--color-primary);
+}
+
+.question__input--correct {
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+}
+
+.question__input--wrong {
+  border-color: var(--color-wrong);
+  color: var(--color-wrong);
+}
+
+.question__check {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ccc;
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: #888;
+}
+
+.question__check--correct {
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+  background: #eaffea;
+}
+
+.trainer__close,
+.answers__close {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--color-wrong);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.trainer__close:hover,
+.answers__close:hover {
+  transform: scale(1.1);
+}
+
+/* --- Экран итогов (answers) --- */
+.answers {
+  flex-direction: column;
+  min-height: 500px;
+}
+
+.answers__header {
+  background: var(--bg-white);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 16px;
+  text-align: center;
+}
+
+.answers__title {
+  font-size: 24px;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.answers__table {
+  width: 100%;
+  background: var(--bg-white);
+  border-collapse: collapse;
+  margin-top: 2px;
+}
+
+.answers__cell {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.answers__cell:nth-child(1) { width: 5%; }
+.answers__cell:nth-child(2) { width: 20%; }
+.answers__cell:nth-child(3) { width: 25%; }
+.answers__cell:nth-child(4) { width: 25%; }
+.answers__cell:nth-child(5) { width: 25%; }
+
+.answers__img {
+  height: 40px;
+  object-fit: contain;
+}
+
+.answers__icon--correct { color: var(--color-correct); font-size: 20px; }
+.answers__icon--wrong { color: var(--color-wrong); font-size: 20px; }
+
+/* --- Адаптив --- */
+@media (max-width: 768px) {
+  body.page { padding: 10px; }
+  
+  .trainer {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .trainer__nav {
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .nav__btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .trainer__main {
+    padding: 20px;
+  }
+
+  .answers__table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+/* Стиль для 6-й кнопки "Итог" */
+.nav__btn--results {
+  background: #d1c4e9; /* Светло-фиолетовый, как отвеченные */
+  margin-top: 10px;    /* Отступ сверху, чтобы отделить от вопросов */
+  border: 1px dashed var(--color-primary); /* Пунктирная рамка */
+}

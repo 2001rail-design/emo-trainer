@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭМО — Итог</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page">
+  <main class="answers">
+    <header class="answers__header">
+      <h1 class="answers__title">ИТОГ</h1>
+    </header>
+    
+    <table class="answers__table">
+      <thead>
+        <tr>
+          <th class="answers__cell">#</th>
+          <th class="answers__cell">КАРТИНКА</th>
+          <th class="answers__cell">ПРАВИЛЬНЫЙ ОТВЕТ</th>
+          <th class="answers__cell">ТВОЙ ОТВЕТ</th>
+          <th class="answers__cell">РЕЗУЛЬТАТ</th>
+        </tr>
+      </thead>
+      <!-- ВОТ ОН, ТЕГ TBODY, КОТОРОГО НЕ ХВАТАЛО: -->
+      <tbody class="answers__body"></tbody>
+    </table>
+
+    <button class="answers__close" type="button" aria-label="Перезапустить">
+       <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </main>
+  
+  <script src="js/answers.js"></script>
+</body>
+</html>
